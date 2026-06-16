@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attack on Titan Wiki</title>
+    <link rel="stylesheet" href="estilos.css"> </head>
+<body>
+
+    <div class="banner">
+        <h1>ATTACK ON TITAN WIKI</h1>
+    </div>
+
+    <nav class="menu-militar">
+        <button name="characters" onclick="xhttpRequest(event)">Personajes</button>
+        <button name="titans" onclick="xhttpRequest(event)">Titanes</button>
+        <button name="episodes" onclick="xhttpRequest(event)">Episodios</button>
+        <button name="organizations" onclick="xhttpRequest(event)">Organizaciones</button>
+        <button name="locations" onclick="xhttpRequest(event)">Localizaciones</button>
+        <button onclick="ereh()">Inicio</button>
+    </nav>
+
+    <section class="home">
+        <div class="intro-contenido">
+            <p class="frase-iconica">"Ese día, la humanidad recordó... el terror de ser dominada por ellos."</p>
+            <p class="instruccion">Selecciona una categoría militar en el menú superior para desplegar los archivos secretos.</p>
+        </div>
+    </section>
+
+    <div id="loading" class="loading-container" style="display: none;">
+        <div class="alas-libertad-spinner"></div>
+        <p>Descifrando registros de los Muros...</p>
+    </div>
+
+    <main id="resultado" class="contenedor-tarjetas"></main>
+
+    <button id="btnVolverArriba" onclick="subirAlInicio()">&uarr;</button>
+
+    <div id="miModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="btn-cerrar" onclick="cerrarModal()">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="style.js"></script> </body>
+</html>

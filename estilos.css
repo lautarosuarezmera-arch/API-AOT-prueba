@@ -1,0 +1,303 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&display=swap');
+
+/* --- CONFIGURACIÓN GENERAL Y ATMÓSFERA --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    color: #e0e0e0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+
+    /* --- FONDO DE LADRILLOS GENERADO CON CSS PURO --- */
+    background-color: #0d0d0d;
+    background-image: 
+        /* Capa 1: Sombra superior e inferior para dar atmósfera oscura */
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.8) 0%, rgba(13, 13, 13, 0.4) 30%, rgba(13, 13, 13, 0.95) 100%),
+        /* Capa 2: Líneas horizontales del muro */
+        linear-gradient(rgba(40, 40, 40, 0.15) 2px, transparent 2px),
+        /* Capa 3: Líneas verticales intercaladas */
+        linear-gradient(90deg, rgba(40, 40, 40, 0.15) 2px, transparent 2px);
+    
+    background-size: auto, 100% 40px, 40px 100%; /* Tamaño de los bloques del muro */
+    background-attachment: fixed;
+}
+
+/* --- BANNER PRINCIPAL --- */
+.banner {
+    background-color: #0a0a0a;
+    text-align: center;
+    padding: 35px 20px;
+    border-bottom: 4px solid #8b0000;
+    box-shadow: 0 4px 20px rgba(139, 0, 0, 0.2);
+}
+
+.banner h1 {
+    font-family: 'Cinzel Decorative', serif; /* Fuenta de estilo fantasía/épica */
+    font-size: 36px;
+    letter-spacing: 6px;
+    color: #eeeeee;
+    /* Animación de pulso de fuego/sangre */
+    animation: pulsoSangre 3s infinite alternate;
+}
+
+@keyframes pulsoSangre {
+    0% { text-shadow: 0 0 8px rgba(139, 0, 0, 0.5); }
+    100% { text-shadow: 0 0 20px rgba(255, 0, 0, 0.8), 0 0 30px rgba(139, 0, 0, 0.6); }
+}
+
+/* --- MENÚ DE NAVEGACIÓN --- */
+.menu-militar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    background-color: #0a0a0a;
+    border-bottom: 2px solid #2d400e; /* Verde oliva oscuro */
+    width: 100%;
+    padding: 10px 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.menu-militar button {
+    font-family: 'Cinzel', serif;
+    background: none;
+    border: 1px solid transparent;
+    color: #9c9c9c;
+    padding: 12px 25px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    cursor: pointer;
+    margin: 0 5px;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.menu-militar button:hover {
+    color: #e5c158; /* Dorado sutil */
+    background-color: rgba(45, 64, 14, 0.2); 
+    border-color: #8c763d; /* Borde dorado viejo */
+    text-shadow: 0 0 5px rgba(229, 193, 88, 0.5);
+}
+
+/* --- SECCIÓN DE INICIO (.HOME) --- */
+.home {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-grow: 1;
+    padding: 40px 20px;
+    min-height: 60vh;
+}
+
+.intro-contenido {
+    max-width: 700px;
+    background-color: rgba(20, 20, 20, 0.8);
+    padding: 40px;
+    border-radius: 8px;
+    border: 1px solid #222222;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+}
+
+.frase-iconica {
+    font-size: 22px;
+    font-style: italic;
+    color: #d5d5d5;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.instruccion {
+    font-size: 13px;
+    color: #8c763d; /* Dorado envejecido militar */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1.4;
+}
+
+/* --- CONTENEDOR DE TARJETAS (RESULTADOS API) --- */
+.contenedor-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 30px;
+    padding: 40px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.tarjeta {
+    background-color: rgba(18, 18, 18, 0.9); /* Ligeramente transparente para ver el muro de fondo */
+    border: 1px solid #252525;
+    border-radius: 4px;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    text-align: center;
+    backdrop-filter: blur(3px); /* Difumina sutilmente el fondo del muro */
+}
+
+.tarjeta:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: #a30000;
+    /* Sombra extendida que simula una ráfaga de calor/energía */
+    box-shadow: 0 20px 35px rgba(163, 0, 0, 0.25), 0 0 15px rgba(163, 0, 0, 0.15);
+}
+
+.tarjeta h3 {
+    font-family: 'Cinzel', serif;
+    margin-bottom: 15px;
+    font-size: 16px;
+    color: #dcdcdc;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 2px;
+    border: 1px solid #111;
+    /* Efecto de foto de archivo militar antiguo */
+    filter: grayscale(0.2) sepia(0.2) contrast(1.1);
+    transition: filter 0.4s ease;
+}
+
+.tarjeta:hover img {
+    filter: grayscale(0) sepia(0) contrast(1); /* Recupera su color original con el hover */
+}
+
+.no-img {
+    height: 280px;
+    background-color: #222222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    color: #444444;
+    border-radius: 4px;
+    border: 1px dashed #333333;
+}
+
+/* --- PANTALLA DE CARGA --- */
+.loading-container {
+    text-align: center;
+    padding: 60px;
+    font-size: 16px;
+    color: #3a5311;
+    letter-spacing: 1px;
+}
+
+.alas-libertad-spinner {
+    width: 45px;
+    height: 45px;
+    margin: 0 auto 20px;
+    border: 4px solid rgba(58, 83, 17, 0.2);
+    border-top-color: #3a5311;
+    border-radius: 50%;
+    animation: girar 1s linear infinite;
+}
+
+@keyframes girar {
+    to { transform: rotate(360deg); }
+}
+
+/* --- VENTANA MODAL (OPACADORA) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85); /* Fondo negro opaco */
+    display: none; /* Se activa por JS */
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+    padding: 20px;
+}
+
+/* Clase que aplicará JS para mostrarlo */
+.modal-overlay.activo {
+    display: flex;
+}
+
+.modal-content {
+    background-color: #101010;
+    background-image: radial-gradient(circle, #1a1a1a 0%, #0a0a0a 100%);
+    border: 2px solid #8c763d; /* Marco dorado militar */
+    color: #ffffff;
+    padding: 35px;
+    border-radius: 4px;
+    max-width: 520px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.95), 0 0 20px rgba(140, 118, 61, 0.15);
+    text-align: center;
+}
+
+.modal-content h2 {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Estilo para los textos internos de la información */
+.modal-content p {
+    margin-bottom: 8px;
+    border-bottom: 1px dashed rgba(255,255,255,0.05);
+    padding-bottom: 4px;
+}
+
+.modal-content strong {
+    color: #8c763d; /* Los títulos de propiedad van en dorado */
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.btn-cerrar {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #8b0000;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btn-cerrar:hover {
+    color: #ffffff;
+}
+
+/* --- BOTÓN VOLVER ARRIBA --- */
+#btnVolverArriba {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: #8b0000;
+    color: #ffffff;
+    border: none;
+    padding: 12px 18px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    display: none;
+    z-index: 2000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
